@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Hero() {
   return (
@@ -62,12 +63,15 @@ function PortraitCard() {
     <div className="relative">
       <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[var(--warm-soft)] via-transparent to-[var(--accent-soft)] -z-10 blur-xl" />
       <div className="card p-6 sm:p-7 relative">
-        {/* Photo placeholder — REPLACE with /public/sagar.jpg */}
-        <div className="aspect-[4/5] rounded-xl bg-gradient-to-br from-[var(--accent-soft)] to-[var(--warm-soft)] mb-5 relative overflow-hidden flex items-center justify-center">
-          <span className="serif text-[6rem] text-[var(--accent)]/30">SM</span>
-          <div className="absolute bottom-3 left-3 chip text-[10px]" style={{ background: "rgba(255,255,255,0.85)" }}>
-            Photo placeholder
-          </div>
+        <div className="aspect-square rounded-xl mb-5 relative overflow-hidden bg-[var(--accent-soft)]">
+          <Image
+            src="/sagar.jpeg"
+            alt="Sagar Mohanty — mathematics tutor"
+            fill
+            priority
+            sizes="(max-width: 1024px) 90vw, 420px"
+            className="object-cover"
+          />
         </div>
         <div className="flex items-baseline justify-between mb-1">
           <h3 className="serif text-xl">Sagar Mohanty</h3>
