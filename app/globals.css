@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm mentor palette */
+  --bg: #fbf7f0;          /* ivory / paper */
+  --bg-elevated: #ffffff; /* card */
+  --ink: #1a1f2c;         /* deep ink for text */
+  --ink-soft: #4a5263;    /* secondary text */
+  --ink-muted: #7a8194;   /* meta / captions */
+  --accent: #2d5d4f;      /* deep forest — credibility */
+  --accent-soft: #e8efe9; /* hover / chips */
+  --warm: #c75d2c;        /* terracotta — CTAs that need to pop */
+  --warm-soft: #fdeee4;
+  --rule: #e8e2d4;        /* hairline */
+  --rule-strong: #c8c0ac;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.serif { font-family: var(--font-fraunces), Georgia, serif; }
+
+/* Subtle paper grain */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(26,31,44,0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hairline rule */
+.hairline { border-color: var(--rule); }
+
+/* Buttons */
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: transform 120ms ease, background 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-secondary:hover { border-color: var(--ink); }
+
+.btn-warm {
+  background: var(--warm);
+  color: white;
+  border-radius: 9999px;
+  padding: 0.85rem 1.6rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px -4px rgba(199, 93, 44, 0.4);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.btn-warm:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -6px rgba(199, 93, 44, 0.5); }
+
+/* Chip */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
+/* Card */
+.card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+.card:hover { border-color: var(--rule-strong); }
+
+/* Section heading */
+.eyebrow {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Underline accent on serif headings */
+.heading-underline::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--warm);
+  margin-top: 0.75rem;
+  border-radius: 2px;
+}
+
+/* WhatsApp float */
+.wa-float {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 50;
+  background: #25d366;
+  color: white;
+  border-radius: 9999px;
+  padding: 0.85rem 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 24px -6px rgba(37, 211, 102, 0.5);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 150ms ease;
+}
+.wa-float:hover { transform: scale(1.04); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 600ms ease forwards; }
